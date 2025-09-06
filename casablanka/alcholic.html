@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="nonAlcoholicApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Non-Alcoholic Menu - Casablanca Lounge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <script src="app.js"></script>
+  <style>
+   body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+  </style>
+</head>
+<body class="p_body" ng-controller="NonAlcoholicController">
+  <header class="sticky-header">
+ <div ng-click="goback()"><i class="fa-solid fa-arrow-left backbtn" ></i></div>
+  <!-- <img src="images/left-arrow.png" alt="" class="backbtn" ng-click="goback()"> -->
+  <h1>Non-Alcoholic</h1>
+</header>
+  <!-- <div><img src="images/left-arrow.png" alt="" class="backbtn" ng-click="goback()"><h1>Non-Alcoholic</h1></div> -->
+
+  <div class="section">
+    <h2>CBD Mocktinis & Mocktails</h2>
+    <div class="flavor" ng-repeat="drink in mocktails">
+      <h3>{{drink.name}}</h3>
+      <p>{{drink.description}}</p>
+      <div class="price">${{drink.price}}</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Zero Alcohol Beer</h2>
+    <div class="flavor" ng-repeat="beer in zeroAlcoholBeers">
+      <h3>{{beer.name}}</h3>
+      <p>{{beer.description}}</p>
+      <div class="price">${{beer.price}}</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Flavored Malt Beverages</h2>
+    <div class="flavor" ng-repeat="bev in maltBeverages">
+      <h3>{{bev.name}}</h3>
+      <p>{{bev.description}}</p>
+    </div>
+  </div>
+
+  <div class="section">
+  <h2>Snacks</h2>
+  <div class="flavor">
+    <h3>Ask your server for today’s snacks</h3>
+    <div class="price"><i>(Selection may vary)</i></div>
+  </div>
+</div>
+
+
+</body>
+</html>

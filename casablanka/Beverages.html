@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Beverages - Casablanca Lounge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body class="p_body" ng-controller="BeveragesController" style=" background-image: url('images/bev.jpg');">
+   <header class="sticky-header">
+  <div ng-click="goback()"><i class="fa-solid fa-arrow-left backbtn"  ></i></div>
+  <!-- <img src="images/left-arrow.png" alt="" class="backbtn" ng-click="goback()"> -->
+  <h1>Beverages Menu</h1>
+</header>
+<input type="text" class="search-box" placeholder="Search beverages..." ng-model="searchText">
+  <div class="section" ng-if="(smoothies | filter:searchText).length">
+    <h2>Smoothies</h2>
+    <div class="menu-grid">
+    <div class="flavor" ng-repeat="drink in smoothies | filter:searchText">
+      <h3>{{drink.name}}</h3>
+      <div class="price">${{drink.price}}</div>
+    </div>
+  </div>
+  </div>
+  <div class="section" ng-if="(milkshakes | filter:searchText).length">
+    <h2>Milkshakes</h2>
+    <div class="menu-grid">
+    <div class="flavor" ng-repeat="drink in milkshakes | filter:searchText">
+      <h3>{{drink.name}}</h3>
+      <div class="price">${{drink.price}}</div>
+    </div>
+  </div>
+  </div>
+  <div class="section" ng-if="(tea | filter:searchText).length">
+    <h2>Tea</h2>
+     <div class="menu-grid">
+    <div class="flavor" ng-repeat="drink in tea  | filter:searchText">
+      <h3>{{drink.name}}</h3>
+      <div class="price">${{drink.price}}</div>
+    </div>
+  </div>
+  </div>
+  <div class="section" ng-if="(coffee | filter:searchText).length">
+    <h2>Coffee</h2>
+    <div class="menu-grid">
+    <div class="flavor" ng-repeat="drink in coffee  | filter:searchText">
+      <h3>{{drink.name}}</h3>
+      <div class="price">${{drink.price}}</div>
+    </div>
+  </div>
+  </div>
+  <div class="section" ng-if="(refreshments | filter:searchText).length">
+    <h2>Refreshments<small class="text-white ms-2 fs-6"><i>(Subject to availability)</i></small></h2>
+    <div class="menu-grid">
+    <div class="flavor" ng-repeat="drink in refreshments  | filter:searchText">
+      <h3>{{drink.name}}</h3>
+      <div class="price" ng-if="drink.price">${{drink.price}}</div>
+    </div>
+  </div>
+  </div>
+</body>
+</html>

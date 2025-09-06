@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Hookah Menu - Casablanca Lounge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+    
+  </style>
+</head>
+<body class="p_body" ng-controller="HookahController">
+  
+  <header class="sticky-header">
+    <div ng-click="goback()"><i class="fa-solid fa-arrow-left backbtn"  ></i></div>
+  <!-- <img src="images/left-arrow.png" alt="" class="backbtn" ng-click="goback()"> -->
+  <h1>Hookah Menu</h1>
+</header>
+ <!-- <div><img src="images/left-arrow.png" alt="" class="backbtn" ng-click="goback()"><h1>Hookah Menu</h1>
+</div>
+   -->
+<input type="text" class="search-box" placeholder="Search flavor..." ng-model="searchText">
+  <div class="section" ng-if="(classic | filter:searchText).length">
+    <h2>Classic <small class="text-white ms-2 fs-6"><i>(Extra smoker for just $7.99!)</i></small></h2>
+    <div class="menu-grid">
+    <div class="flavor" ng-repeat="item in classic | filter:searchText">
+      <h3>{{item.name}}</h3>
+      <p>{{item.description}}</p>
+      <div class="price">${{item.price}}</div>
+    </div>
+  </div>
+  </div>
+  
+
+  <div class="section" ng-if="(artisanal | filter:searchText).length">
+    <h2>Artisanal <small class="text-white ms-2 fs-6"><i>(Extra smoker for just $9.99!)</i></small></h2>
+     <div class="menu-grid">
+    <div class="flavor" ng-repeat="item in artisanal | filter:searchText">
+      <h3>{{item.name}}</h3>
+      <p>{{item.description}}</p>
+      <div class="price">${{item.price}}</div>
+    </div>
+  </div>
+  </div>
+  <div class="section" ng-if="(special | filter:searchText).length">
+    <h2>Special Mixes <small class="text-white ms-2 fs-6"><i>(Extra smoker for just $8.99!)</i></small></h2>
+     <div class="menu-grid">
+    <div class="flavor" ng-repeat="item in special | filter:searchText">
+      <h3>{{item.name}}</h3>
+      <p>{{item.description}}</p>
+      <div class="price">${{item.price}}</div>
+    </div>
+  </div>
+  </div>
+</body>
+</html>
